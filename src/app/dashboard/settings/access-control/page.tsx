@@ -2,17 +2,17 @@
 "use client";
 
 import { z } from "zod";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { Edit, Trash2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
+import { departments, mockAreas } from "@/lib/data";
 
 const accessPolicySchema = z.object({
   role: z.string().min(1, "Role is required"),
@@ -22,22 +22,6 @@ const accessPolicySchema = z.object({
 });
 
 type AccessPolicyFormValues = z.infer<typeof accessPolicySchema>;
-
-const mockRoles = [
-  { id: "role-1", name: "Engineering" },
-  { id: "role-2", name: "Marketing" },
-  { id: "role-3", name: "Human Resources" },
-  { id: "role-4", name: "Operations" },
-  { id: "role-5", name: "All Employees" },
-];
-
-const mockAreas = [
-  { id: "area-1", name: "Main Lobby" },
-  { id: "area-2", name: "Warehouse A" },
-  { id: "area-3", name: "Second Floor Offices" },
-  { id: "area-4", name: "Server Room" },
-  { id: "area-5", name: "Data Center" },
-];
 
 const mockPolicies = [
   { id: "1", role: "Engineering", areas: ["Main Lobby", "Second Floor Offices", "Server Room"] },
@@ -90,9 +74,10 @@ export default function AccessControlPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {mockRoles.map(role => (
-                          <SelectItem key={role.id} value={role.name}>{role.name}</SelectItem>
+                        {departments.map(role => (
+                          <SelectItem key={role} value={role}>{role}</SelectItem>
                         ))}
+                         <SelectItem value="All Employees">All Employees</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -121,13 +106,13 @@ export default function AccessControlPage() {
                             >
                               <FormControl>
                                 <Checkbox
-                                  checked={field.value?.includes(area.id)}
+                                  checked={field.value?.includes(area.name)}
                                   onCheckedChange={(checked) => {
                                     return checked
-                                      ? field.onChange([...(field.value || []), area.id])
+                                      ? field.onChange([...(field.value || []), area.name])
                                       : field.onChange(
                                           field.value?.filter(
-                                            (value) => value !== area.id
+                                            (value) => value !== area.name
                                           )
                                         )
                                   }}

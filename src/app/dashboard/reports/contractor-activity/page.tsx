@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Download, Filter, X, Calendar as CalendarIcon } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { contractors } from "@/lib/data";
+import { contractors, projects } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
@@ -68,8 +68,9 @@ export default function ContractorActivityReportPage() {
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem value="all">All Projects</SelectItem>
-                    <SelectItem value="Firewall Upgrade">Firewall Upgrade</SelectItem>
-                    <SelectItem value="Lobby Renovation">Lobby Renovation</SelectItem>
+                    {projects.map((project) => (
+                        <SelectItem key={project} value={project}>{project}</SelectItem>
+                    ))}
                 </SelectContent>
             </Select>
         </CardContent>

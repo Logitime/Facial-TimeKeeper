@@ -9,6 +9,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { departments } from "@/lib/data";
 
 const employeeFormSchema = z.object({
   name: z.string().min(2, {
@@ -80,10 +81,9 @@ export default function AddEmployeePage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="Engineering">Engineering</SelectItem>
-                        <SelectItem value="Marketing">Marketing</SelectItem>
-                        <SelectItem value="Human Resources">Human Resources</SelectItem>
-                        <SelectItem value="Operations">Operations</SelectItem>
+                        {departments.map((department) => (
+                          <SelectItem key={department} value={department}>{department}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                     <FormMessage />

@@ -11,6 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Edit, Trash2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { mockAreas, mockKiosks } from "@/lib/data";
 
 const kioskSchema = z.object({
   name: z.string().min(1, "Kiosk name is required"),
@@ -18,17 +19,6 @@ const kioskSchema = z.object({
 });
 
 type KioskFormValues = z.infer<typeof kioskSchema>;
-
-const mockAreas = [
-  { id: "1", name: "Main Lobby" },
-  { id: "2", name: "Warehouse A" },
-  { id: "3", name: "Cafeteria" },
-];
-
-const mockKiosks = [
-  { id: "1", name: "Lobby Kiosk 1", area: "Main Lobby" },
-  { id: "2", name: "Warehouse Entrance Kiosk", area: "Warehouse A" },
-];
 
 export default function KiosksPage() {
   const { toast } = useToast();

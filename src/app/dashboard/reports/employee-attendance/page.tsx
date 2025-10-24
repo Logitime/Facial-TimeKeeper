@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Download, Filter, X, Calendar as CalendarIcon } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { employees } from "@/lib/data";
+import { employees, departments } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
@@ -71,10 +71,9 @@ export default function EmployeeAttendanceReportPage() {
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem value="all">All Departments</SelectItem>
-                    <SelectItem value="Engineering">Engineering</SelectItem>
-                    <SelectItem value="Marketing">Marketing</SelectItem>
-                    <SelectItem value="Human Resources">Human Resources</SelectItem>
-                    <SelectItem value="Operations">Operations</SelectItem>
+                    {departments.map((department) => (
+                        <SelectItem key={department} value={department}>{department}</SelectItem>
+                    ))}
                 </SelectContent>
             </Select>
         </CardContent>

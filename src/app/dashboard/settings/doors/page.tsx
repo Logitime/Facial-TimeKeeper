@@ -11,6 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Edit, Trash2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { mockAreas, mockDoors } from "@/lib/data";
 
 const doorSchema = z.object({
   name: z.string().min(1, "Door name is required"),
@@ -18,18 +19,6 @@ const doorSchema = z.object({
 });
 
 type DoorFormValues = z.infer<typeof doorSchema>;
-
-const mockAreas = [
-  { id: "1", name: "Main Lobby" },
-  { id: "2", name: "Warehouse A" },
-  { id: "3", name: "Second Floor Offices" },
-];
-
-const mockDoors = [
-  { id: "1", name: "Front Entrance", area: "Main Lobby" },
-  { id: "2", name: "Warehouse Loading Bay", area: "Warehouse A" },
-  { id: "3", name: "CEO Office", area: "Second Floor Offices" },
-];
 
 export default function DoorsPage() {
   const { toast } = useToast();

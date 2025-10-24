@@ -25,6 +25,9 @@ export type Contractor = {
   imageId: string;
 };
 
+export const departments = ["Engineering", "Marketing", "Human Resources", "Operations", "Security"];
+export const projects = ["Firewall Upgrade", "Lobby Renovation", "New Wing Construction", "Server Migration"];
+
 export const employees: Employee[] = [
   {
     id: "EMP-001",
@@ -104,4 +107,24 @@ export const contractors: Contractor[] = [
         status: 'Inactive',
         imageId: 'employee-3'
     }
+];
+
+export const mockAreas = [
+  { id: "area-1", name: "Main Lobby", description: "Primary entrance and reception area." },
+  { id: "area-2", name: "Warehouse A", description: "Storage for dry goods." },
+  { id: "area-3", name: "Second Floor Offices", description: "Engineering and Marketing departments." },
+  { id: "area-4", name: "Server Room", description: "Main server infrastructure." },
+  { id: "area-5", name: "Data Center", description: "High-security data storage." },
+];
+
+export const mockDoors = [
+  { id: "1", name: "Front Entrance", area: "Main Lobby" },
+  { id: "2", name: "Warehouse Loading Bay", area: "Warehouse A" },
+  { id: "3", name: "Engineering Wing Door", area: "Second Floor Offices" },
+  { id: "4", name: "Server Room Access", area: "Server Room" },
+];
+
+export const mockKiosks = [
+  { id: "1", name: "Lobby Kiosk 1", area: "Main Lobby" },
+  { id: "2", name: "Warehouse Entrance Kiosk", area: "Warehouse A" },
 ];

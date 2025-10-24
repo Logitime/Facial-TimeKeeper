@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { employees } from "@/lib/data";
 
 const visitorFormSchema = z.object({
   name: z.string().min(2, {
@@ -68,10 +70,19 @@ export default function AddVisitorPage() {
                 name="visiting"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Purpose of Visit / Person Visiting</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., Meeting with Alice Johnson" {...field} />
-                    </FormControl>
+                    <FormLabel>Person Visiting</FormLabel>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select an employee" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {employees.map((employee) => (
+                          <SelectItem key={employee.id} value={employee.name}>{employee.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}

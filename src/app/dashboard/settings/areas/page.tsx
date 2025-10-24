@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { Edit, Trash2 } from "lucide-react";
+import { mockAreas } from "@/lib/data";
 
 const areaSchema = z.object({
   name: z.string().min(1, "Area name is required"),
@@ -17,12 +18,6 @@ const areaSchema = z.object({
 });
 
 type AreaFormValues = z.infer<typeof areaSchema>;
-
-const mockAreas = [
-  { id: "1", name: "Main Lobby", description: "Primary entrance and reception area." },
-  { id: "2", name: "Warehouse A", description: "Storage for dry goods." },
-  { id: "3", name: "Second Floor Offices", description: "Engineering and Marketing departments." },
-];
 
 export default function AreasPage() {
   const { toast } = useToast();
