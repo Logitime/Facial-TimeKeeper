@@ -1,3 +1,4 @@
+
 export type Employee = {
   id: string;
   name: string;
@@ -21,6 +22,8 @@ export type Visitor = {
   status: "On-site" | "Departed";
   accessRole: "Guest" | "Escorted";
   imageId: string;
+  clockIn?: string;
+  clockOut?: string;
 };
 
 export type Contractor = {
@@ -30,7 +33,10 @@ export type Contractor = {
   project: string;
   status: "Active" | "Inactive";
   imageId: string;
-  date: string;
+  startDate: string;
+  endDate: string;
+  accessRole: "General" | "Restricted" | "Project-specific";
+  allowedEmployees: number;
 };
 
 export type AccessLog = {
@@ -110,6 +116,7 @@ export const visitors: Visitor[] = [
         entryTime: '10:30',
         status: 'On-site',
         imageId: 'employee-6',
+        clockIn: '10:30',
     },
     {
         id: 'VIS-102',
@@ -122,6 +129,8 @@ export const visitors: Visitor[] = [
         exitTime: '16:45',
         status: 'Departed',
         imageId: 'employee-1',
+        clockIn: '09:15',
+        clockOut: '16:45',
     }
 ];
 
@@ -133,7 +142,10 @@ export const contractors: Contractor[] = [
         project: 'Firewall Upgrade',
         status: 'Active',
         imageId: 'employee-2',
-        date: "2024-07-29",
+        startDate: "2024-07-01",
+        endDate: "2024-08-30",
+        accessRole: "Project-specific",
+        allowedEmployees: 5,
     },
     {
         id: 'CON-202',
@@ -142,7 +154,10 @@ export const contractors: Contractor[] = [
         project: 'Lobby Renovation',
         status: 'Inactive',
         imageId: 'employee-3',
-        date: "2024-07-29",
+        startDate: "2024-05-15",
+        endDate: "2024-07-15",
+        accessRole: "General",
+        allowedEmployees: 15,
     }
 ];
 

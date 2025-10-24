@@ -1,3 +1,4 @@
+
 "use client";
 
 import { z } from "zod";
@@ -8,13 +9,17 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Trash2, Sparkles } from "lucide-react";
+import { Trash2, Sparkles, CalendarIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { projects } from "@/lib/data";
 import { Textarea } from "@/components/ui/textarea";
 import { parseEmployees } from "@/ai/flows/parse-employees-flow";
 import React from "react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 const contractorEmployeeSchema = z.object({
   name: z.string().min(1, "Employee name is required"),
@@ -24,6 +29,10 @@ const contractorEmployeeSchema = z.object({
 const contractorFormSchema = z.object({
   companyName: z.string().min(1, "Company name is required"),
   project: z.string().min(1, "Project is required"),
+  startDate: z.date({ required_error: "Start date is required" }),
+  endDate: z.date({ required_error: "End date is required" }),
+  accessRole: z.string().min(1, "Access role is required"),
+  allowedEmployees: z.coerce.number().min(1, "Must allow at least one employee"),
   employees: z.array(contractorEmployeeSchema).min(1, "At least one employee is required"),
   employeePaste: z.string().optional(),
 });
@@ -38,6 +47,8 @@ export default function AddContractorPage() {
     defaultValues: {
       companyName: "",
       project: "",
+      accessRole: "Project-specific",
+      allowedEmployees: 1,
       employees: [{ name: "", role: "" }],
       employeePaste: "",
     },
@@ -62,7 +73,6 @@ export default function AddContractorPage() {
     try {
       const result = await parseEmployees(employeeText);
       if (result && result.employees.length > 0) {
-        // Replace existing fields with parsed ones, ensuring at least one empty row if result is empty
         replace(result.employees);
         toast({
             title: "Employees Parsed",
@@ -87,7 +97,6 @@ export default function AddContractorPage() {
     }
   }
 
-
   function onSubmit(data: ContractorFormValues) {
     console.log(data);
     toast({
@@ -110,41 +119,160 @@ export default function AddContractorPage() {
               <CardTitle>Contractor Details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="companyName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Company Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., BuildCo" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="project"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Project</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a project" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {projects.map((project) => (
-                          <SelectItem key={project} value={project}>{project}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                    control={form.control}
+                    name="companyName"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Company Name</FormLabel>
+                        <FormControl>
+                        <Input placeholder="e.g., BuildCo" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="project"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Project</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                            <SelectValue placeholder="Select a project" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            {projects.map((project) => (
+                            <SelectItem key={project} value={project}>{project}</SelectItem>
+                            ))}
+                        </SelectContent>
+                        </Select>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="startDate"
+                    render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                        <FormLabel>Contract Start Date</FormLabel>
+                        <Popover>
+                        <PopoverTrigger asChild>
+                            <FormControl>
+                            <Button
+                                variant={"outline"}
+                                className={cn(
+                                "pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground"
+                                )}
+                            >
+                                {field.value ? (
+                                format(field.value, "PPP")
+                                ) : (
+                                <span>Pick a date</span>
+                                )}
+                                <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                            </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                                date < new Date("1900-01-01")
+                            }
+                            initialFocus
+                            />
+                        </PopoverContent>
+                        </Popover>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                 <FormField
+                    control={form.control}
+                    name="endDate"
+                    render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                        <FormLabel>Contract End Date</FormLabel>
+                        <Popover>
+                        <PopoverTrigger asChild>
+                            <FormControl>
+                            <Button
+                                variant={"outline"}
+                                className={cn(
+                                "pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground"
+                                )}
+                            >
+                                {field.value ? (
+                                format(field.value, "PPP")
+                                ) : (
+                                <span>Pick a date</span>
+                                )}
+                                <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                            </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                                date < new Date("1900-01-01")
+                            }
+                            initialFocus
+                            />
+                        </PopoverContent>
+                        </Popover>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="accessRole"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Access Role</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                            <SelectValue placeholder="Select an access role" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="General">General Access</SelectItem>
+                            <SelectItem value="Restricted">Restricted Access</SelectItem>
+                            <SelectItem value="Project-specific">Project-specific Access</SelectItem>
+                        </SelectContent>
+                        </Select>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="allowedEmployees"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Allowed Employees</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 10" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+              </div>
             </CardContent>
           </Card>
 

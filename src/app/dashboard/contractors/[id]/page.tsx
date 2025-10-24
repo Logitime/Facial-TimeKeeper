@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams } from "next/navigation";
@@ -13,7 +14,10 @@ export default function ContractorDetailPage() {
     { label: "Contractor ID", value: "id" },
     { label: "Company", value: "company" },
     { label: "Project", value: "project" },
-    { label: "Date", value: "date" },
+    { label: "Start Date", value: "startDate" },
+    { label: "End Date", value: "endDate" },
+    { label: "Access Role", value: "accessRole" },
+    { label: "Allowed Employees", value: "allowedEmployees" },
     { label: "Status", value: "status" },
   ];
 
