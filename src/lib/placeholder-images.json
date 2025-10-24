@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "employee-1",
+      "description": "Portrait of a smiling woman",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjEzMjQyNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "employee-2",
+      "description": "Portrait of a man with glasses",
+      "imageUrl": "https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjEzMjQyNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "employee-3",
+      "description": "Portrait of a person in an office",
+      "imageUrl": "https://images.unsplash.com/photo-1637164153353-ef260e2e7e7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBvZmZpY2V8ZW58MHx8fHwxNzYxMzI3OTUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person office"
+    },
+    {
+      "id": "employee-4",
+      "description": "Profile picture of a developer",
+      "imageUrl": "https://images.unsplash.com/photo-1678856879593-5fad52ed4abe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBkZXZlbG9wZXJ8ZW58MHx8fHwxNzYxMzAxNTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person developer"
+    },
+    {
+      "id": "employee-5",
+      "description": "Headshot of a project manager",
+      "imageUrl": "https://images.unsplash.com/photo-1633041147205-38ab179de9ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBoZWFkc2hvdHxlbnwwfHx8fDE3NjEzNDIyODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person headshot"
+    },
+    {
+      "id": "employee-6",
+      "description": "Headshot of a contractor",
+      "imageUrl": "https://images.unsplash.com/photo-1610264146566-c233419fb1c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwY29uc3RydWN0aW9ufGVufDB8fHx8MTc2MTMzMDI4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person construction"
+    }
+  ]
 }

@@ -1,0 +1,99 @@
+import Link from "next/link";
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarInset,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarTrigger
+} from "@/components/ui/sidebar";
+import { FacialTimeKeeperLogo } from "@/components/facial-timekeeper-logo";
+import { HardHat, LayoutDashboard, LogIn, Users, UserSquare } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <div className="flex items-center gap-2">
+            <FacialTimeKeeperLogo className="h-8 w-8 text-primary" />
+            <span className="text-lg font-semibold">Facial TimeKeeper</span>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="Dashboard">
+                <Link href="/dashboard">
+                  <LayoutDashboard />
+                  <span>Dashboard</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
+            <SidebarGroup>
+              <SidebarGroupLabel>Management</SidebarGroupLabel>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Employees">
+                  <Link href="/dashboard/employees">
+                    <Users />
+                    <span>Employees</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Visitors">
+                  <Link href="/dashboard/visitors">
+                    <UserSquare />
+                    <span>Visitors</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Contractors">
+                  <Link href="/dashboard/contractors">
+                    <HardHat />
+                    <span>Contractors</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarGroup>
+
+            <SidebarGroup>
+                <SidebarGroupLabel>Kiosk</SidebarGroupLabel>
+                <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Go to Kiosk">
+                    <Link href="/">
+                    <LogIn />
+                    <span>Kiosk View</span>
+                    </Link>
+                </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarGroup>
+
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
+            <SidebarTrigger className="md:hidden"/>
+            <div className="w-full flex-1">
+                {/* Can add search bar here */}
+            </div>
+            {/* Can add user profile button here */}
+        </header>
+        <main className="flex-1 p-4 md:p-6">{children}</main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
