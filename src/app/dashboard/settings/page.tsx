@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { DoorOpen, Laptop, MapPin } from "lucide-react";
+import { DoorOpen, Laptop, MapPin, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 export default function SettingsPage() {
@@ -36,6 +36,15 @@ export default function SettingsPage() {
           <CardContent>
             <p className="text-muted-foreground mb-4">Manage kiosk devices.</p>
             <Button asChild><Link href="/dashboard/settings/kiosks">Manage Kiosks</Link></Button>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><ShieldCheck className="h-5 w-5"/> Access Control</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-muted-foreground mb-4">Define roles and permissions for areas.</p>
+            <Button asChild><Link href="/dashboard/settings/access-control">Manage Access</Link></Button>
           </CardContent>
         </Card>
       </div>
