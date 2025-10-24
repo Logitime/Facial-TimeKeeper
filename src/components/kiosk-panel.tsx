@@ -1,7 +1,5 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import {
   Coffee,
   LogIn,
@@ -12,98 +10,26 @@ import {
   Wifi,
   WifiOff,
 } from "lucide-react";
-
-import { employees, type Employee } from "@/lib/data";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useKiosk } from "@/hooks/use-kiosk";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
 import { FacialTimeKeeperLogo } from "./facial-timekeeper-logo";
 import { Skeleton } from "./ui/skeleton";
-
-type ScanStatus = "idle" | "scanning" | "detected" | "error";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function KioskPanel() {
-  const { toast } = useToast();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isOnline, setIsOnline] = useState(true);
-  const [isCameraOn, setIsCameraOn] = useState(false);
-  const [scanStatus, setScanStatus] = useState<ScanStatus>("idle");
-  const [detectedEmployee, setDetectedEmployee] = useState<Employee | null>(null);
-
-  useEffect(() => {
-    // Handle online/offline status
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
-
-    if (typeof window !== "undefined") {
-        setIsOnline(navigator.onLine);
-        window.addEventListener("online", handleOnline);
-        window.addEventListener("offline", handleOffline);
-    }
-    
-    return () => {
-        if (typeof window !== "undefined") {
-            window.removeEventListener("online", handleOnline);
-            window.removeEventListener("offline", handleOffline);
-        }
-    };
-  }, []);
-
-  const startCamera = async () => {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          setIsCameraOn(true);
-          setScanStatus("scanning");
-          simulateScan();
-        }
-      } catch (error) {
-        console.error("Error accessing camera:", error);
-        setScanStatus("error");
-        toast({
-          variant: "destructive",
-          title: "Camera Error",
-          description: "Could not access the camera. Please check permissions.",
-        });
-      }
-    }
-  };
-
-  const stopCamera = () => {
-    if (videoRef.current && videoRef.current.srcObject) {
-      const stream = videoRef.current.srcObject as MediaStream;
-      stream.getTracks().forEach((track) => track.stop());
-      videoRef.current.srcObject = null;
-      setIsCameraOn(false);
-      setScanStatus("idle");
-      setDetectedEmployee(null);
-    }
-  };
-
-  const simulateScan = () => {
-    setTimeout(() => {
-      // In a real app, this would be a result from a Face Recognition API
-      const randomEmployee = employees[Math.floor(Math.random() * employees.length)];
-      setDetectedEmployee(randomEmployee);
-      setScanStatus("detected");
-    }, 3000);
-  };
-
-  const handleAttendance = (action: string) => {
-    if (!detectedEmployee) return;
-
-    toast({
-      title: "Action Recorded",
-      description: `${detectedEmployee.name} - ${action}. ${!isOnline ? "(Offline - will sync later)" : ""}`,
-    });
-    // Reset after action
-    stopCamera();
-  };
+  const {
+    isOnline,
+    isCameraOn,
+    scanStatus,
+    detectedEmployee,
+    videoRef,
+    startCamera,
+    stopCamera,
+    handleAttendance,
+  } = useKiosk();
   
   const employeeImage = PlaceHolderImages.find(p => p.id === detectedEmployee?.imageId);
 
