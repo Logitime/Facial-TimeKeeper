@@ -51,3 +51,9 @@
   - New Visitors
   - New Contractors (with the ability to add multiple contractor employees in the same form).
 - Includes validation and user feedback toasts.
+
+## Advanced Foundations:
+
+### 1. Hardware Integration Readiness
+- The Kiosk's camera and scanning logic has been separated from the UI (`useKioskCamera` hook).
+- This foundational work makes it easier to integrate with real camera hardware and third-party facial recognition APIs in the future, allowing the simulated system to be replaced with a fully operational one.
