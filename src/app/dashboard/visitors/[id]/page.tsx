@@ -12,6 +12,7 @@ export default function VisitorDetailPage() {
   const visitorDetails = [
     { label: "Visitor ID", value: "id" },
     { label: "Person Visiting", value: "visiting" },
+    { label: "Date", value: "date" },
     { label: "Entry Time", value: "entryTime" },
     { label: "Exit Time", value: "exitTime" },
     { label: "Current Status", value: "status" },

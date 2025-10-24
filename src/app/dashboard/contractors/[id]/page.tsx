@@ -13,6 +13,7 @@ export default function ContractorDetailPage() {
     { label: "Contractor ID", value: "id" },
     { label: "Company", value: "company" },
     { label: "Project", value: "project" },
+    { label: "Date", value: "date" },
     { label: "Status", value: "status" },
   ];
 

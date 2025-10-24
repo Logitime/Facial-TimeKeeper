@@ -5,6 +5,7 @@ export type Employee = {
   status: "Clocked In" | "Clocked Out" | "On Break";
   access: "Granted" | "Denied";
   imageId: string;
+  date: string;
   clockIn?: string;
   clockOut?: string;
 };
@@ -13,6 +14,7 @@ export type Visitor = {
   id: string;
   name: string;
   visiting: string;
+  date: string;
   entryTime: string;
   exitTime?: string;
   status: "On-site" | "Departed";
@@ -26,6 +28,7 @@ export type Contractor = {
   project: string;
   status: "Active" | "Inactive";
   imageId: string;
+  date: string;
 };
 
 export const departments = ["Engineering", "Marketing", "Human Resources", "Operations", "Security"];
@@ -39,6 +42,7 @@ export const employees: Employee[] = [
     status: "Clocked In",
     access: "Granted",
     imageId: "employee-1",
+    date: "2024-07-29",
     clockIn: "08:01",
     clockOut: "16:05",
   },
@@ -49,6 +53,7 @@ export const employees: Employee[] = [
     status: "Clocked Out",
     access: "Granted",
     imageId: "employee-2",
+    date: "2024-07-29",
     clockIn: "09:00",
     clockOut: "17:03",
   },
@@ -59,6 +64,7 @@ export const employees: Employee[] = [
     status: "On Break",
     access: "Granted",
     imageId: "employee-3",
+    date: "2024-07-29",
     clockIn: "07:55",
   },
   {
@@ -68,6 +74,7 @@ export const employees: Employee[] = [
     status: "Clocked In",
     access: "Granted",
     imageId: "employee-4",
+    date: "2024-07-29",
     clockIn: "08:05",
   },
   {
@@ -77,6 +84,7 @@ export const employees: Employee[] = [
     status: "Clocked Out",
     access: "Denied",
     imageId: "employee-5",
+    date: "2024-07-29",
   },
 ];
 
@@ -85,6 +93,7 @@ export const visitors: Visitor[] = [
         id: 'VIS-101',
         name: 'Frank Castle',
         visiting: 'Alice Johnson',
+        date: '2024-07-29',
         entryTime: '10:30',
         status: 'On-site',
         imageId: 'employee-6',
@@ -93,6 +102,7 @@ export const visitors: Visitor[] = [
         id: 'VIS-102',
         name: 'Grace Hopper',
         visiting: 'Diana Miller',
+        date: '2024-07-29',
         entryTime: '09:15',
         exitTime: '16:45',
         status: 'Departed',
@@ -107,7 +117,8 @@ export const contractors: Contractor[] = [
         company: 'SecureIT',
         project: 'Firewall Upgrade',
         status: 'Active',
-        imageId: 'employee-2'
+        imageId: 'employee-2',
+        date: "2024-07-29",
     },
     {
         id: 'CON-202',
@@ -115,7 +126,8 @@ export const contractors: Contractor[] = [
         company: 'BuildCo',
         project: 'Lobby Renovation',
         status: 'Inactive',
-        imageId: 'employee-3'
+        imageId: 'employee-3',
+        date: "2024-07-29",
     }
 ];
 
