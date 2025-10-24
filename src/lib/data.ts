@@ -31,6 +31,15 @@ export type Contractor = {
   date: string;
 };
 
+export type AccessLog = {
+  personId: string;
+  name: string;
+  type: "Employee" | "Visitor" | "Contractor";
+  time: string;
+  location: string;
+  status: "Granted" | "Denied";
+};
+
 export const departments = ["Engineering", "Marketing", "Human Resources", "Operations", "Security"];
 export const projects = ["Firewall Upgrade", "Lobby Renovation", "New Wing Construction", "Server Migration"];
 
@@ -149,4 +158,24 @@ export const mockDoors = [
 export const mockKiosks = [
   { id: "1", name: "Lobby Kiosk 1", area: "Main Lobby" },
   { id: "2", name: "Warehouse Entrance Kiosk", area: "Warehouse A" },
+];
+
+export const accessLogs: AccessLog[] = [
+  // Normal activity
+  { personId: "EMP-001", name: "Alice Johnson", type: "Employee", time: "2024-07-29 08:01:15", location: "Main Entrance", status: "Granted" },
+  { personId: "EMP-001", name: "Alice Johnson", type: "Employee", time: "2024-07-29 08:02:05", location: "Second Floor Offices", status: "Granted" },
+  { personId: "EMP-004", name: "Diana Miller", type: "Employee", time: "2024-07-29 08:05:30", location: "Main Entrance", status: "Granted" },
+  { personId: "EMP-002", name: "Bob Williams", type: "Employee", time: "2024-07-29 09:00:00", location: "Main Entrance", status: "Granted" },
+  { personId: "VIS-102", name: "Grace Hopper", type: "Visitor", time: "2024-07-29 09:15:00", location: "Main Entrance", status: "Granted" },
+  { personId: "VIS-101", name: "Frank Castle", type: "Visitor", time: "2024-07-29 10:30:00", location: "Main Entrance", status: "Granted" },
+  { personId: "CON-201", name: "Heidi Klum", type: "Contractor", time: "2024-07-29 11:00:00", location: "Main Entrance", status: "Granted" },
+  { personId: "EMP-001", name: "Alice Johnson", type: "Employee", time: "2024-07-29 16:05:00", location: "Main Entrance", status: "Granted" },
+  
+  // Anomalies
+  { personId: "EMP-005", name: "Ethan Davis", type: "Employee", time: "2024-07-29 08:02:10", location: "Server Room", status: "Denied" },
+  { personId: "EMP-005", name: "Ethan Davis", type: "Employee", time: "2024-07-29 08:02:45", location: "Server Room", status: "Denied" },
+  { personId: "EMP-005", name: "Ethan Davis", type: "Employee", time: "2024-07-29 08:03:12", location: "Server Room", status: "Denied" },
+  { personId: "EMP-002", name: "Bob Williams", type: "Employee", time: "2024-07-29 23:30:00", location: "Data Center", status: "Granted" },
+  { personId: "VIS-101", name: "Frank Castle", type: "Visitor", time: "2024-07-29 19:00:00", location: "Second Floor Offices", status: "Denied" },
+  { personId: "UNKNOWN", name: "Unknown Person", type: "Employee", time: "2024-07-29 03:15:00", location: "Warehouse A", status: "Denied" },
 ];

@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import { Download, Siren } from "lucide-react";
 import Link from "next/link";
 
 export default function ReportsPage() {
@@ -35,6 +35,12 @@ export default function ReportsPage() {
       description: "Live report of all employees, visitors, and contractors currently on-site.",
       link: "/dashboard/reports/on-site-personnel"
     },
+     {
+      title: "AI Anomaly Detection",
+      description: "Uses AI to identify unusual access patterns and potential security risks.",
+      link: "/dashboard/reports/anomaly-detection",
+      icon: Siren
+    },
   ];
 
   return (
@@ -53,7 +59,7 @@ export default function ReportsPage() {
               <p className="text-muted-foreground mb-4">{report.description}</p>
               <Button asChild>
                 <Link href={report.link}>
-                  <Download className="mr-2 h-4 w-4" />
+                  {report.icon ? <report.icon className="mr-2 h-4 w-4" /> : <Download className="mr-2 h-4 w-4" />}
                   Generate Report
                 </Link>
               </Button>

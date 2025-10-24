@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Download, CheckCircle, XCircle, Filter, X } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { employees } from "@/lib/data";
+import { employees, visitors, contractors, accessLogs } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -15,19 +15,13 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import React from "react";
 
-const mockAccessLog = [
-    { personId: "EMP-001", type: "Employee", time: "2024-07-28 08:00:55", location: "Main Entrance", status: "Granted" },
-    { personId: "EMP-005", type: "Employee", time: "2024-07-28 08:02:10", location: "Server Room", status: "Denied" },
-    { personId: "VIS-101", type: "Visitor", time: "2024-07-28 10:30:12", location: "Main Entrance", status: "Granted" },
-    { personId: "CON-201", type: "Contractor", time: "2024-07-28 11:05:30", location: "Data Center", status: "Granted" },
-];
-
 export default function AccessControlLogPage() {
   const [date, setDate] = React.useState<Date>();
 
   const getPersonDetails = (id: string, type: string) => {
     if (type === 'Employee') return employees.find(e => e.id === id);
-    // In a real app, you would also fetch visitors and contractors
+    if (type === 'Visitor') return visitors.find(v => v.id === id);
+    if (type === 'Contractor') return contractors.find(c => c.id === id);
     return { name: id, imageId: '' };
   }
 
@@ -110,19 +104,19 @@ export default function AccessControlLogPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {mockAccessLog.map((log, index) => {
+                {accessLogs.map((log, index) => {
                     const person = getPersonDetails(log.personId, log.type);
-                    const image = PlaceHolderImages.find(p => p.id === person?.imageId);
+                    const image = person ? PlaceHolderImages.find(p => p.id === person.imageId) : null;
                     return (
                         <TableRow key={index}>
                             <TableCell>
                                 <div className="flex items-center gap-4">
                                      <Avatar className="h-9 w-9">
                                         {image && <AvatarImage src={image.imageUrl} alt={person?.name || ''} data-ai-hint={image.imageHint} />}
-                                        <AvatarFallback>{person?.name.charAt(0)}</AvatarFallback>
+                                        <AvatarFallback>{person?.name?.charAt(0) || '?'}</AvatarFallback>
                                     </Avatar>
                                     <div>
-                                        <p className="font-medium">{person?.name}</p>
+                                        <p className="font-medium">{log.name}</p>
                                         <p className="text-sm text-muted-foreground">{log.personId}</p>
                                     </div>
                                 </div>

@@ -13,7 +13,7 @@ import {
   SidebarTrigger
 } from "@/components/ui/sidebar";
 import { FacialTimeKeeperLogo } from "@/components/facial-timekeeper-logo";
-import { HardHat, LayoutDashboard, Users, UserSquare, BarChart, Settings, CalendarClock, Tv, UserPlus, ShieldCheck } from "lucide-react";
+import { HardHat, LayoutDashboard, Users, UserSquare, BarChart, Settings, CalendarClock, Tv, UserPlus, ShieldCheck, Siren } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function DashboardLayout({
@@ -107,6 +107,14 @@ export default function DashboardLayout({
 
             <SidebarGroup>
               <SidebarGroupLabel>Configuration</SidebarGroupLabel>
+               <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Anomaly Detection">
+                  <Link href="/dashboard/reports/anomaly-detection">
+                    <Siren />
+                    <span>Anomaly Detection</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip="Shifts">
                   <Link href="/dashboard/shifts">
