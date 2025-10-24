@@ -8,10 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Trash2 } from "lucide-react";
+import { Trash2, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { projects } from "@/lib/data";
+import { Textarea } from "@/components/ui/textarea";
+import { parseEmployees } from "@/ai/flows/parse-employees-flow";
+import React from "react";
 
 const contractorEmployeeSchema = z.object({
   name: z.string().min(1, "Employee name is required"),
@@ -22,25 +25,68 @@ const contractorFormSchema = z.object({
   companyName: z.string().min(1, "Company name is required"),
   project: z.string().min(1, "Project is required"),
   employees: z.array(contractorEmployeeSchema).min(1, "At least one employee is required"),
+  employeePaste: z.string().optional(),
 });
 
 type ContractorFormValues = z.infer<typeof contractorFormSchema>;
 
 export default function AddContractorPage() {
   const { toast } = useToast();
+  const [isParsing, setIsParsing] = React.useState(false);
   const form = useForm<ContractorFormValues>({
     resolver: zodResolver(contractorFormSchema),
     defaultValues: {
       companyName: "",
       project: "",
       employees: [{ name: "", role: "" }],
+      employeePaste: "",
     },
   });
 
-  const { fields, append, remove } = useFieldArray({
+  const { fields, append, remove, replace } = useFieldArray({
     control: form.control,
     name: "employees",
   });
+
+  async function handleParseEmployees() {
+    const employeeText = form.getValues("employeePaste");
+    if (!employeeText) {
+      toast({
+        variant: "destructive",
+        title: "No text to parse",
+        description: "Please paste the employee list into the text area first.",
+      });
+      return;
+    }
+    setIsParsing(true);
+    try {
+      const result = await parseEmployees(employeeText);
+      if (result && result.employees.length > 0) {
+        // Replace existing fields with parsed ones, ensuring at least one empty row if result is empty
+        replace(result.employees);
+        toast({
+            title: "Employees Parsed",
+            description: `${result.employees.length} employees have been added to the list.`
+        })
+      } else {
+         toast({
+            variant: "destructive",
+            title: "Parsing Failed",
+            description: "Could not parse employees from the text provided.",
+        })
+      }
+    } catch (error) {
+      console.error("AI parsing failed:", error);
+      toast({
+        variant: "destructive",
+        title: "AI Error",
+        description: "An error occurred while parsing the employee list.",
+      });
+    } finally {
+      setIsParsing(false);
+    }
+  }
+
 
   function onSubmit(data: ContractorFormValues) {
     console.log(data);
@@ -101,6 +147,36 @@ export default function AddContractorPage() {
               />
             </CardContent>
           </Card>
+
+           <Card>
+            <CardHeader>
+              <CardTitle>Parse Employees with AI</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+               <FormField
+                control={form.control}
+                name="employeePaste"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Paste Employee List</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Paste a list of employees and their roles here. For example:&#10;John Smith, Electrician&#10;Jane Doe - Project Manager&#10;Sam Brown (Carpenter)" 
+                        {...field} 
+                        rows={5}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="button" onClick={handleParseEmployees} disabled={isParsing}>
+                <Sparkles className="mr-2 h-4 w-4" />
+                {isParsing ? "Parsing..." : "Parse with AI"}
+              </Button>
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader>
               <CardTitle>Contractor Employees</CardTitle>
