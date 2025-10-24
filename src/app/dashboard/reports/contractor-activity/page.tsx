@@ -1,6 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { contractors } from "@/lib/data";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+const mockContractorActivity = [
+    { contractorId: 'CON-201', date: '2024-07-28', hours: 8, project: "Firewall Upgrade" },
+    { contractorId: 'CON-202', date: '2024-07-28', hours: 6, project: "Lobby Renovation" },
+]
 
 export default function ContractorActivityReportPage() {
   return (
@@ -14,7 +23,44 @@ export default function ContractorActivityReportPage() {
           <CardTitle>Report Preview</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">Contractor activity report content will be displayed here.</p>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Contractor</TableHead>
+                        <TableHead>Company</TableHead>
+                        <TableHead>Project</TableHead>
+                        <TableHead>Date</TableHead>
+                        <TableHead className="text-right">Hours Worked</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {mockContractorActivity.map(log => {
+                        const contractor = contractors.find(c => c.id === log.contractorId);
+                        if (!contractor) return null;
+                        const image = PlaceHolderImages.find(p => p.id === contractor.imageId);
+                        return (
+                            <TableRow key={log.contractorId}>
+                                <TableCell>
+                                    <div className="flex items-center gap-4">
+                                        <Avatar>
+                                            {image && <AvatarImage src={image.imageUrl} alt={contractor.name} data-ai-hint={image.imageHint} />}
+                                            <AvatarFallback>{contractor.name.charAt(0)}</AvatarFallback>
+                                        </Avatar>
+                                        <div>
+                                            <p className="font-medium">{contractor.name}</p>
+                                            <p className="text-sm text-muted-foreground">{contractor.id}</p>
+                                        </div>
+                                    </div>
+                                </TableCell>
+                                <TableCell>{contractor.company}</TableCell>
+                                <TableCell>{log.project}</TableCell>
+                                <TableCell>{log.date}</TableCell>
+                                <TableCell className="text-right">{log.hours}</TableCell>
+                            </TableRow>
+                        )
+                    })}
+                </TableBody>
+            </Table>
         </CardContent>
         <CardFooter className="flex justify-end">
             <Button>

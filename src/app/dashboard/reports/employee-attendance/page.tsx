@@ -1,6 +1,18 @@
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { employees } from "@/lib/data";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+const mockAttendance = [
+    { employeeId: "EMP-001", date: "2024-07-28", clockIn: "08:01", clockOut: "16:05", totalHours: "8.07" },
+    { employeeId: "EMP-002", date: "2024-07-28", clockIn: "09:00", clockOut: "17:03", totalHours: "8.05" },
+    { employeeId: "EMP-003", date: "2024-07-28", clockIn: "07:55", clockOut: "15:00", totalHours: "7.08" },
+    { employeeId: "EMP-004", date: "2024-07-28", clockIn: "08:05", clockOut: "16:10", totalHours: "8.08" },
+    { employeeId: "EMP-005", date: "2024-07-28", clockIn: "N/A", clockOut: "N/A", totalHours: "0" },
+]
 
 export default function EmployeeAttendanceReportPage() {
   return (
@@ -14,7 +26,44 @@ export default function EmployeeAttendanceReportPage() {
           <CardTitle>Report Preview</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">Employee attendance report content will be displayed here.</p>
+          <Table>
+            <TableHeader>
+                <TableRow>
+                    <TableHead>Employee</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Clock In</TableHead>
+                    <TableHead>Clock Out</TableHead>
+                    <TableHead className="text-right">Total Hours</TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {mockAttendance.map(log => {
+                    const employee = employees.find(e => e.id === log.employeeId);
+                    if (!employee) return null;
+                    const image = PlaceHolderImages.find(p => p.id === employee.imageId);
+                    return (
+                        <TableRow key={log.employeeId}>
+                            <TableCell>
+                                <div className="flex items-center gap-4">
+                                    <Avatar>
+                                        {image && <AvatarImage src={image.imageUrl} alt={employee.name} data-ai-hint={image.imageHint} />}
+                                        <AvatarFallback>{employee.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div>
+                                        <p className="font-medium">{employee.name}</p>
+                                        <p className="text-sm text-muted-foreground">{employee.id}</p>
+                                    </div>
+                                </div>
+                            </TableCell>
+                            <TableCell>{log.date}</TableCell>
+                            <TableCell>{log.clockIn}</TableCell>
+                            <TableCell>{log.clockOut}</TableCell>
+                            <TableCell className="text-right">{log.totalHours}</TableCell>
+                        </TableRow>
+                    )
+                })}
+            </TableBody>
+          </Table>
         </CardContent>
         <CardFooter className="flex justify-end">
             <Button>
