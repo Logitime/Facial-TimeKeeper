@@ -15,11 +15,6 @@ import { cn } from "@/lib/utils";
 import React from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-const mockVisitorLog = visitors.map(v => ({
-    ...v,
-    exitTime: v.status === 'Departed' ? '04:45 PM' : 'N/A'
-}));
-
 
 export default function VisitorLogReportPage() {
   const [date, setDate] = React.useState<Date>();
@@ -93,7 +88,7 @@ export default function VisitorLogReportPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {mockVisitorLog.map(log => {
+                {visitors.map(log => {
                      const image = PlaceHolderImages.find(p => p.id === log.imageId);
                      return (
                         <TableRow key={log.id}>
@@ -111,7 +106,7 @@ export default function VisitorLogReportPage() {
                             </TableCell>
                             <TableCell>{log.visiting}</TableCell>
                             <TableCell>{log.entryTime}</TableCell>
-                            <TableCell>{log.exitTime}</TableCell>
+                            <TableCell>{log.exitTime || 'N/A'}</TableCell>
                             <TableCell>
                                 <Badge variant={log.status === 'On-site' ? 'secondary' : 'default'}
                                 className={log.status === "On-site" ? "bg-blue-200 text-blue-800 dark:bg-blue-800 dark:text-blue-200" : ""}>

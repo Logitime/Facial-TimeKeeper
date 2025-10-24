@@ -9,18 +9,33 @@ import { employees, departments } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format } from "date-fns";
+import { format, differenceInMinutes, parse } from "date-fns";
 import { cn } from "@/lib/utils";
 import React from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-const mockAttendance = [
-    { employeeId: "EMP-001", date: "2024-07-28", clockIn: "08:01", clockOut: "16:05", totalHours: "8.07" },
-    { employeeId: "EMP-002", date: "2024-07-28", clockIn: "09:00", clockOut: "17:03", totalHours: "8.05" },
-    { employeeId: "EMP-003", date: "2024-07-28", clockIn: "07:55", clockOut: "15:00", totalHours: "7.08" },
-    { employeeId: "EMP-004", date: "2024-07-28", clockIn: "08:05", clockOut: "16:10", totalHours: "8.08" },
-    { employeeId: "EMP-005", date: "2024-07-28", clockIn: "N/A", clockOut: "N/A", totalHours: "0" },
-]
+const mockAttendance = employees.map(e => ({
+  employeeId: e.id,
+  date: "2024-07-29",
+  clockIn: e.clockIn,
+  clockOut: e.clockOut,
+}));
+
+function calculateTotalHours(clockIn: string | undefined, clockOut: string | undefined, date: string): string {
+    if (!clockIn || !clockOut) return "N/A";
+    try {
+        const clockInTime = parse(`${date} ${clockIn}`, "yyyy-MM-dd HH:mm", new Date());
+        const clockOutTime = parse(`${date} ${clockOut}`, "yyyy-MM-dd HH:mm", new Date());
+        const diff = differenceInMinutes(clockOutTime, clockInTime);
+        if (diff < 0) return "N/A";
+        const hours = Math.floor(diff / 60);
+        const minutes = diff % 60;
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+    } catch (error) {
+        return "N/A";
+    }
+}
+
 
 export default function EmployeeAttendanceReportPage() {
   const [date, setDate] = React.useState<Date>();
@@ -99,6 +114,7 @@ export default function EmployeeAttendanceReportPage() {
                     const employee = employees.find(e => e.id === log.employeeId);
                     if (!employee) return null;
                     const image = PlaceHolderImages.find(p => p.id === employee.imageId);
+                    const totalHours = calculateTotalHours(log.clockIn, log.clockOut, log.date);
                     return (
                         <TableRow key={log.employeeId}>
                             <TableCell>
@@ -114,9 +130,9 @@ export default function EmployeeAttendanceReportPage() {
                                 </div>
                             </TableCell>
                             <TableCell>{log.date}</TableCell>
-                            <TableCell>{log.clockIn}</TableCell>
-                            <TableCell>{log.clockOut}</TableCell>
-                            <TableCell className="text-right">{log.totalHours}</TableCell>
+                            <TableCell>{log.clockIn || 'N/A'}</TableCell>
+                            <TableCell>{log.clockOut || 'N/A'}</TableCell>
+                            <TableCell className="text-right">{totalHours}</TableCell>
                         </TableRow>
                     )
                 })}

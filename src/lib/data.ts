@@ -5,6 +5,8 @@ export type Employee = {
   status: "Clocked In" | "Clocked Out" | "On Break";
   access: "Granted" | "Denied";
   imageId: string;
+  clockIn?: string;
+  clockOut?: string;
 };
 
 export type Visitor = {
@@ -12,6 +14,7 @@ export type Visitor = {
   name: string;
   visiting: string;
   entryTime: string;
+  exitTime?: string;
   status: "On-site" | "Departed";
   imageId: string;
 };
@@ -36,6 +39,8 @@ export const employees: Employee[] = [
     status: "Clocked In",
     access: "Granted",
     imageId: "employee-1",
+    clockIn: "08:01",
+    clockOut: "16:05",
   },
   {
     id: "EMP-002",
@@ -44,6 +49,8 @@ export const employees: Employee[] = [
     status: "Clocked Out",
     access: "Granted",
     imageId: "employee-2",
+    clockIn: "09:00",
+    clockOut: "17:03",
   },
   {
     id: "EMP-003",
@@ -52,6 +59,7 @@ export const employees: Employee[] = [
     status: "On Break",
     access: "Granted",
     imageId: "employee-3",
+    clockIn: "07:55",
   },
   {
     id: "EMP-004",
@@ -60,6 +68,7 @@ export const employees: Employee[] = [
     status: "Clocked In",
     access: "Granted",
     imageId: "employee-4",
+    clockIn: "08:05",
   },
   {
     id: "EMP-005",
@@ -76,7 +85,7 @@ export const visitors: Visitor[] = [
         id: 'VIS-101',
         name: 'Frank Castle',
         visiting: 'Alice Johnson',
-        entryTime: '10:30 AM',
+        entryTime: '10:30',
         status: 'On-site',
         imageId: 'employee-6',
     },
@@ -84,7 +93,8 @@ export const visitors: Visitor[] = [
         id: 'VIS-102',
         name: 'Grace Hopper',
         visiting: 'Diana Miller',
-        entryTime: '09:15 AM',
+        entryTime: '09:15',
+        exitTime: '16:45',
         status: 'Departed',
         imageId: 'employee-1',
     }

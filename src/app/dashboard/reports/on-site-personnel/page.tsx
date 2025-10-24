@@ -40,6 +40,7 @@ export default function OnSitePersonnelReportPage() {
                                 <TableRow>
                                     <TableHead>Employee</TableHead>
                                     <TableHead>Department</TableHead>
+                                    <TableHead>Clock-In Time</TableHead>
                                     <TableHead>Status</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -61,6 +62,7 @@ export default function OnSitePersonnelReportPage() {
                                                 </div>
                                             </TableCell>
                                             <TableCell>{person.department}</TableCell>
+                                            <TableCell>{person.clockIn}</TableCell>
                                             <TableCell>
                                                 <Badge variant={person.status === "Clocked In" ? "secondary" : "outline"} className={person.status === "Clocked In" ? "bg-green-200 text-green-800" : ""}>{person.status}</Badge>
                                             </TableCell>
@@ -147,6 +149,7 @@ export default function OnSitePersonnelReportPage() {
                             <TableRow>
                                 <TableHead>Employee</TableHead>
                                 <TableHead>Department</TableHead>
+                                <TableHead>Clock-In Time</TableHead>
                                 <TableHead>Status</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -168,6 +171,7 @@ export default function OnSitePersonnelReportPage() {
                                             </div>
                                         </TableCell>
                                         <TableCell>{person.department}</TableCell>
+                                        <TableCell>{person.clockIn}</TableCell>
                                         <TableCell>
                                             <Badge variant={person.status === "Clocked In" ? "secondary" : "outline"} className={person.status === "Clocked In" ? "bg-green-200 text-green-800" : ""}>{person.status}</Badge>
                                         </TableCell>

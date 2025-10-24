@@ -14,6 +14,8 @@ export default function EmployeeDetailPage() {
     { label: "Department", value: "department" },
     { label: "Current Status", value: "status" },
     { label: "Access Level", value: "access" },
+    { label: "Clock In", value: "clockIn" },
+    { label: "Clock Out", value: "clockOut" },
   ];
 
   return <PersonnelDetail person={employee} personType="Employee" details={employeeDetails} />;

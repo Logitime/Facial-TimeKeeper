@@ -13,6 +13,7 @@ export default function VisitorDetailPage() {
     { label: "Visitor ID", value: "id" },
     { label: "Person Visiting", value: "visiting" },
     { label: "Entry Time", value: "entryTime" },
+    { label: "Exit Time", value: "exitTime" },
     { label: "Current Status", value: "status" },
   ];
 
