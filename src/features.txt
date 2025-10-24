@@ -1,0 +1,53 @@
+# Facial TimeKeeper Application Features
+
+## Core Features:
+
+### 1. Dashboard
+- Provides a real-time overview of on-site personnel.
+- Key metrics include:
+  - Employees On-Site
+  - Visitors On-Site
+  - Active Contractors
+- System status indicator.
+- A feed for recent activity (placeholder).
+
+### 2. Personnel Management
+- Separate sections for managing Employees, Visitors, and Contractors.
+- List views with key information and quick access to details.
+- Ability to add new personnel through dedicated forms.
+
+### 3. Detailed Personnel Profiles
+- Individual detail pages for each employee, visitor, and contractor.
+- Displays comprehensive details (ID, department, project, etc.).
+- **Attendance Overview:** Visual charts showing attendance hours over time (monthly view implemented).
+- **Daily Transactions:** A filterable log of access control events (granted/denied) for each person.
+
+### 4. Kiosk Mode
+- A dedicated, full-screen interface for facial scanning.
+- Simulates face detection for clock-in, clock-out, and break management.
+- Includes online/offline status indicators.
+
+### 5. Comprehensive Reporting Suite
+- A centralized "Reports" page linking to various detailed reports.
+- Each report includes filtering capabilities (by date, status, etc.) and an option to download.
+- **Available Reports:**
+  - **Employee Attendance:** Logs clock-in/out times and calculates total hours.
+  - **Visitor Log:** Tracks visitor entry, exit, and on-site status.
+  - **Contractor Activity:** Monitors hours worked by contractors on specific projects.
+  - **Access Control Log:** A complete history of all door access attempts (granted and denied).
+  - **On-Site Personnel:** A live, tabbed view of all individuals currently on the premises.
+  - **Shift Summary:** Provides an overview of shift adherence, including on-time, late, and absent statistics.
+
+### 6. System Settings & Configuration
+- **Shift Management:** Create, view, edit, and delete work shifts (e.g., Morning, Night).
+- **Area Management:** Define and manage physical zones within the facility (e.g., Main Lobby, Server Room).
+- **Door Management:** Register and assign doors to specific areas.
+- **Kiosk Management:** Configure and track kiosk device locations.
+- **Access Control:** A powerful role-based system to assign area permissions to departments or roles.
+
+### 7. Data Entry & Forms
+- User-friendly forms for adding:
+  - New Employees
+  - New Visitors
+  - New Contractors (with the ability to add multiple contractor employees in the same form).
+- Includes validation and user feedback toasts.
