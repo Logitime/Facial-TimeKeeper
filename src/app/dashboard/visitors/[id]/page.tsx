@@ -4,7 +4,8 @@ import { visitors } from "@/lib/data";
 import { PersonnelDetail } from "@/components/personnel-detail";
 
 export default function VisitorDetailPage({ params }: { params: { id: string } }) {
-  const visitor = visitors.find(v => v.id === params.id);
+  const { id } = params;
+  const visitor = visitors.find(v => v.id === id);
 
   const visitorDetails = [
     { label: "Visitor ID", value: "id" },
