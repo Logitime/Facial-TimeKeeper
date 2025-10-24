@@ -13,7 +13,7 @@ import {
   SidebarTrigger
 } from "@/components/ui/sidebar";
 import { FacialTimeKeeperLogo } from "@/components/facial-timekeeper-logo";
-import { HardHat, LayoutDashboard, LogIn, Users, UserSquare } from "lucide-react";
+import { HardHat, LayoutDashboard, LogIn, Users, UserSquare, Tv } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function DashboardLayout({
@@ -73,8 +73,8 @@ export default function DashboardLayout({
                 <SidebarGroupLabel>Kiosk</SidebarGroupLabel>
                 <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip="Go to Kiosk">
-                    <Link href="/">
-                    <LogIn />
+                    <Link href="/kiosk">
+                    <Tv />
                     <span>Kiosk View</span>
                     </Link>
                 </SidebarMenuButton>
