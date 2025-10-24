@@ -13,7 +13,7 @@ import {
   SidebarTrigger
 } from "@/components/ui/sidebar";
 import { FacialTimeKeeperLogo } from "@/components/facial-timekeeper-logo";
-import { HardHat, LayoutDashboard, LogIn, Users, UserSquare, Tv } from "lucide-react";
+import { HardHat, LayoutDashboard, LogIn, Users, UserSquare, Tv, Settings, CalendarClock, MapPin, DoorOpen, Laptop, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function DashboardLayout({
@@ -64,6 +64,54 @@ export default function DashboardLayout({
                   <Link href="/dashboard/contractors">
                     <HardHat />
                     <span>Contractors</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarGroup>
+
+            <SidebarGroup>
+                <SidebarGroupLabel>Actions</SidebarGroupLabel>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Add Employee">
+                    <Link href="/dashboard/add-employee">
+                      <UserPlus />
+                      <span>Add Employee</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Add Visitor">
+                    <Link href="/dashboard/add-visitor">
+                      <UserPlus />
+                      <span>Add Visitor</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Add Contractor">
+                    <Link href="/dashboard/add-contractor">
+                      <UserPlus />
+                      <span>Add Contractor</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarGroup>
+
+            <SidebarGroup>
+              <SidebarGroupLabel>Configuration</SidebarGroupLabel>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Shifts">
+                  <Link href="/dashboard/shifts">
+                    <CalendarClock />
+                    <span>Shifts</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Settings">
+                  <Link href="/dashboard/settings">
+                    <Settings />
+                    <span>Settings</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
