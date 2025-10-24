@@ -13,7 +13,7 @@ import {
   SidebarTrigger
 } from "@/components/ui/sidebar";
 import { FacialTimeKeeperLogo } from "@/components/facial-timekeeper-logo";
-import { HardHat, LayoutDashboard, LogIn, Users, UserSquare, Tv, Settings, CalendarClock, MapPin, DoorOpen, Laptop, UserPlus } from "lucide-react";
+import { HardHat, LayoutDashboard, LogIn, Users, UserSquare, Tv, Settings, CalendarClock, MapPin, DoorOpen, Laptop, UserPlus, BarChart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function DashboardLayout({
@@ -64,6 +64,14 @@ export default function DashboardLayout({
                   <Link href="/dashboard/contractors">
                     <HardHat />
                     <span>Contractors</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Reports">
+                  <Link href="/dashboard/reports">
+                    <BarChart />
+                    <span>Reports</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
