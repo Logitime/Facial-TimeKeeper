@@ -1,3 +1,4 @@
+
 "use client";
 
 import { z } from "zod";
@@ -19,6 +20,8 @@ const visitorFormSchema = z.object({
   visiting: z.string().min(2, "Please enter who the visitor is meeting."),
   purpose: z.string().min(3, "Please enter the purpose of the visit."),
   accessRole: z.string().min(1, "Please select an access role."),
+  startTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid time format (HH:MM)"),
+  endTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid time format (HH:MM)"),
 });
 
 type VisitorFormValues = z.infer<typeof visitorFormSchema>;
@@ -32,6 +35,8 @@ export default function AddVisitorPage() {
       visiting: "",
       purpose: "",
       accessRole: "Guest",
+      startTime: "",
+      endTime: ""
     },
   });
 
@@ -105,6 +110,34 @@ export default function AddVisitorPage() {
                   </FormItem>
                 )}
               />
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="startTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Visit Start Time</FormLabel>
+                      <FormControl>
+                        <Input type="time" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="endTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Visit End Time</FormLabel>
+                      <FormControl>
+                        <Input type="time" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
                <FormField
                 control={form.control}
                 name="accessRole"

@@ -22,8 +22,6 @@ export type Visitor = {
   status: "On-site" | "Departed";
   accessRole: "Guest" | "Escorted";
   imageId: string;
-  clockIn?: string;
-  clockOut?: string;
 };
 
 export type Contractor = {
@@ -114,9 +112,9 @@ export const visitors: Visitor[] = [
         accessRole: 'Escorted',
         date: '2024-07-29',
         entryTime: '10:30',
+        exitTime: '11:30',
         status: 'On-site',
         imageId: 'employee-6',
-        clockIn: '10:30',
     },
     {
         id: 'VIS-102',
@@ -129,8 +127,6 @@ export const visitors: Visitor[] = [
         exitTime: '16:45',
         status: 'Departed',
         imageId: 'employee-1',
-        clockIn: '09:15',
-        clockOut: '16:45',
     }
 ];
 
