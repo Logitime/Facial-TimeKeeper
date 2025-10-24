@@ -14,10 +14,12 @@ export type Visitor = {
   id: string;
   name: string;
   visiting: string;
+  purpose: string;
   date: string;
   entryTime: string;
   exitTime?: string;
   status: "On-site" | "Departed";
+  accessRole: "Guest" | "Escorted";
   imageId: string;
 };
 
@@ -102,6 +104,8 @@ export const visitors: Visitor[] = [
         id: 'VIS-101',
         name: 'Frank Castle',
         visiting: 'Alice Johnson',
+        purpose: 'Project meeting',
+        accessRole: 'Escorted',
         date: '2024-07-29',
         entryTime: '10:30',
         status: 'On-site',
@@ -111,6 +115,8 @@ export const visitors: Visitor[] = [
         id: 'VIS-102',
         name: 'Grace Hopper',
         visiting: 'Diana Miller',
+        purpose: 'Technical interview',
+        accessRole: 'Guest',
         date: '2024-07-29',
         entryTime: '09:15',
         exitTime: '16:45',

@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { KeyRound } from "lucide-react";
 
 export default function VisitorsPage() {
   return (
@@ -24,6 +25,7 @@ export default function VisitorsPage() {
                 <TableHead>Visitor</TableHead>
                 <TableHead>Visiting</TableHead>
                 <TableHead>Entry Time</TableHead>
+                <TableHead>Access Role</TableHead>
                 <TableHead>Status</TableHead>
               </TableRow>
             </TableHeader>
@@ -46,6 +48,12 @@ export default function VisitorsPage() {
                     </TableCell>
                     <TableCell>{visitor.visiting}</TableCell>
                     <TableCell>{visitor.entryTime}</TableCell>
+                     <TableCell>
+                        <span className="flex items-center gap-2">
+                            <KeyRound className="h-4 w-4 text-muted-foreground" />
+                            {visitor.accessRole}
+                        </span>
+                    </TableCell>
                     <TableCell>
                       <Badge variant={visitor.status === 'On-site' ? 'secondary' : 'default'}
                       className={visitor.status === "On-site" ? "bg-blue-200 text-blue-800 dark:bg-blue-800 dark:text-blue-200" : ""}>

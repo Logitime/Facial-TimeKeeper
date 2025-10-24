@@ -10,12 +10,15 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { employees } from "@/lib/data";
+import { Textarea } from "@/components/ui/textarea";
 
 const visitorFormSchema = z.object({
   name: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),
   visiting: z.string().min(2, "Please enter who the visitor is meeting."),
+  purpose: z.string().min(3, "Please enter the purpose of the visit."),
+  accessRole: z.string().min(1, "Please select an access role."),
 });
 
 type VisitorFormValues = z.infer<typeof visitorFormSchema>;
@@ -27,6 +30,8 @@ export default function AddVisitorPage() {
     defaultValues: {
       name: "",
       visiting: "",
+      purpose: "",
+      accessRole: "Guest",
     },
   });
 
@@ -70,7 +75,7 @@ export default function AddVisitorPage() {
                 name="visiting"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Person Visiting</FormLabel>
+                    <FormLabel>Person Visiting (Host)</FormLabel>
                      <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
@@ -81,6 +86,40 @@ export default function AddVisitorPage() {
                         {employees.map((employee) => (
                           <SelectItem key={employee.id} value={employee.name}>{employee.name}</SelectItem>
                         ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="purpose"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Purpose of Visit</FormLabel>
+                    <FormControl>
+                      <Textarea placeholder="e.g., Project meeting, interview, delivery..." {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="accessRole"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Access Role</FormLabel>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select access role" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Guest">Guest (Lobby access only)</SelectItem>
+                        <SelectItem value="Escorted">Escorted (Access with host)</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
