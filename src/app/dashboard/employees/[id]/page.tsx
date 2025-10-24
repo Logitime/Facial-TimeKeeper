@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams } from "next/navigation";
@@ -13,10 +14,13 @@ export default function EmployeeDetailPage() {
     { label: "Employee ID", value: "id" },
     { label: "Department", value: "department" },
     { label: "Current Status", value: "status" },
-    { label: "Access Level", value: "access" },
+    { label: "Access Status", value: "access" },
     { label: "Date", value: "date" },
     { label: "Clock In", value: "clockIn" },
     { label: "Clock Out", value: "clockOut" },
+    { label: "Access Card No.", value: "accessCardNo" },
+    { label: "Access Role", value: "accessRole" },
+    { label: "Assigned Shift", value: "assignedShift" },
   ];
 
   return <PersonnelDetail person={employee} personType="Employee" details={employeeDetails} />;

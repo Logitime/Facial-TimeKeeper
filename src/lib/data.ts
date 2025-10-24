@@ -9,6 +9,9 @@ export type Employee = {
   date: string;
   clockIn?: string;
   clockOut?: string;
+  accessCardNo?: string;
+  accessRole?: string;
+  assignedShift?: string;
 };
 
 export type Visitor = {
@@ -22,6 +25,8 @@ export type Visitor = {
   status: "On-site" | "Departed";
   accessRole: "Guest" | "Escorted";
   imageId: string;
+  startTime?: string;
+  endTime?: string;
 };
 
 export type Contractor = {
@@ -48,6 +53,13 @@ export type AccessLog = {
 
 export const departments = ["Engineering", "Marketing", "Human Resources", "Operations", "Security"];
 export const projects = ["Firewall Upgrade", "Lobby Renovation", "New Wing Construction", "Server Migration"];
+export const shifts = [
+  { id: "1", name: "Morning Shift (08:00 - 16:00)" },
+  { id: "2", name: "Evening Shift (16:00 - 00:00)" },
+  { id: "3", name: "Night Shift (00:00 - 08:00)" },
+];
+export const accessRoles = ["Level 1", "Level 2", "Level 3", "Admin"];
+
 
 export const employees: Employee[] = [
   {
@@ -60,6 +72,9 @@ export const employees: Employee[] = [
     date: "2024-07-29",
     clockIn: "08:01",
     clockOut: "16:05",
+    accessCardNo: "AC-1001",
+    accessRole: "Level 3",
+    assignedShift: "Morning Shift (08:00 - 16:00)",
   },
   {
     id: "EMP-002",
@@ -71,6 +86,9 @@ export const employees: Employee[] = [
     date: "2024-07-29",
     clockIn: "09:00",
     clockOut: "17:03",
+    accessCardNo: "AC-1002",
+    accessRole: "Level 1",
+    assignedShift: "Morning Shift (08:00 - 16:00)",
   },
   {
     id: "EMP-003",
@@ -81,6 +99,9 @@ export const employees: Employee[] = [
     imageId: "employee-3",
     date: "2024-07-29",
     clockIn: "07:55",
+    accessCardNo: "AC-1003",
+    accessRole: "Admin",
+    assignedShift: "Morning Shift (08:00 - 16:00)",
   },
   {
     id: "EMP-004",
@@ -91,6 +112,9 @@ export const employees: Employee[] = [
     imageId: "employee-4",
     date: "2024-07-29",
     clockIn: "08:05",
+    accessCardNo: "AC-1004",
+    accessRole: "Level 3",
+    assignedShift: "Morning Shift (08:00 - 16:00)",
   },
   {
     id: "EMP-005",
@@ -100,6 +124,9 @@ export const employees: Employee[] = [
     access: "Denied",
     imageId: "employee-5",
     date: "2024-07-29",
+    accessCardNo: "AC-1005",
+    accessRole: "Level 1",
+    assignedShift: "Evening Shift (16:00 - 00:00)",
   },
 ];
 
@@ -115,6 +142,8 @@ export const visitors: Visitor[] = [
         exitTime: '11:30',
         status: 'On-site',
         imageId: 'employee-6',
+        startTime: "10:30",
+        endTime: "11:30",
     },
     {
         id: 'VIS-102',
@@ -127,6 +156,8 @@ export const visitors: Visitor[] = [
         exitTime: '16:45',
         status: 'Departed',
         imageId: 'employee-1',
+        startTime: "09:15",
+        endTime: "16:45",
     }
 ];
 
