@@ -8,32 +8,32 @@ export default function ReportsPage() {
     {
       title: "Employee Attendance Report",
       description: "Detailed log of employee clock-in and clock-out times.",
-      link: "#"
+      link: "/dashboard/reports/employee-attendance"
     },
     {
       title: "Visitor Log",
       description: "Complete list of all visitors, their purpose of visit, and entry/exit times.",
-      link: "#"
+      link: "/dashboard/reports/visitor-log"
     },
     {
       title: "Contractor Activity Report",
       description: "Tracks active hours and project access for all contractors.",
-      link: "#"
+      link: "/dashboard/reports/contractor-activity"
     },
     {
       title: "Access Control Log",
       description: "History of all access events, including granted and denied attempts.",
-      link: "#"
+      link: "/dashboard/reports/access-control-log"
     },
      {
       title: "Shift Summary",
       description: "Overview of shift coverage and employee adherence to scheduled times.",
-      link: "#"
+      link: "/dashboard/reports/shift-summary"
     },
      {
       title: "On-Site Personnel",
       description: "Live report of all employees, visitors, and contractors currently on-site.",
-      link: "#"
+      link: "/dashboard/reports/on-site-personnel"
     },
   ];
 
