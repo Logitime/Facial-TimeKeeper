@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { visitors } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -32,7 +33,7 @@ export default function VisitorsPage() {
                 return (
                   <TableRow key={visitor.id}>
                     <TableCell>
-                      <div className="flex items-center gap-4">
+                      <Link href={`/dashboard/visitors/${visitor.id}`} className="flex items-center gap-4 hover:underline">
                         <Avatar>
                           {image && <AvatarImage src={image.imageUrl} alt={visitor.name} data-ai-hint={image.imageHint} />}
                           <AvatarFallback>{visitor.name.charAt(0)}</AvatarFallback>
@@ -41,7 +42,7 @@ export default function VisitorsPage() {
                           <p className="font-medium">{visitor.name}</p>
                           <p className="text-sm text-muted-foreground">{visitor.id}</p>
                         </div>
-                      </div>
+                      </Link>
                     </TableCell>
                     <TableCell>{visitor.visiting}</TableCell>
                     <TableCell>{visitor.entryTime}</TableCell>

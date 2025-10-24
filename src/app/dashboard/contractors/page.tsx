@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { contractors } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -32,7 +33,7 @@ export default function ContractorsPage() {
                 return (
                   <TableRow key={contractor.id}>
                     <TableCell>
-                      <div className="flex items-center gap-4">
+                      <Link href={`/dashboard/contractors/${contractor.id}`} className="flex items-center gap-4 hover:underline">
                         <Avatar>
                           {image && <AvatarImage src={image.imageUrl} alt={contractor.name} data-ai-hint={image.imageHint} />}
                           <AvatarFallback>{contractor.name.charAt(0)}</AvatarFallback>
@@ -41,7 +42,7 @@ export default function ContractorsPage() {
                           <p className="font-medium">{contractor.name}</p>
                           <p className="text-sm text-muted-foreground">{contractor.id}</p>
                         </div>
-                      </div>
+                      </Link>
                     </TableCell>
                     <TableCell>{contractor.company}</TableCell>
                     <TableCell>{contractor.project}</TableCell>

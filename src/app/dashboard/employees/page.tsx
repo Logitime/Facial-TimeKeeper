@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Link from "next/link";
 import { employees } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -34,7 +34,7 @@ export default function EmployeesPage() {
                 return (
                   <TableRow key={employee.id}>
                     <TableCell>
-                      <div className="flex items-center gap-4">
+                      <Link href={`/dashboard/employees/${employee.id}`} className="flex items-center gap-4 hover:underline">
                         <Avatar>
                           {image && <AvatarImage src={image.imageUrl} alt={employee.name} data-ai-hint={image.imageHint} />}
                           <AvatarFallback>{employee.name.charAt(0)}</AvatarFallback>
@@ -43,7 +43,7 @@ export default function EmployeesPage() {
                           <p className="font-medium">{employee.name}</p>
                           <p className="text-sm text-muted-foreground">{employee.id}</p>
                         </div>
-                      </div>
+                      </Link>
                     </TableCell>
                     <TableCell>{employee.department}</TableCell>
                     <TableCell>
