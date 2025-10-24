@@ -1,20 +1,89 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+"use client";
+
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+
+const visitorFormSchema = z.object({
+  name: z.string().min(2, {
+    message: "Name must be at least 2 characters.",
+  }),
+  visiting: z.string().min(2, "Please enter who the visitor is meeting."),
+});
+
+type VisitorFormValues = z.infer<typeof visitorFormSchema>;
 
 export default function AddVisitorPage() {
+  const { toast } = useToast();
+  const form = useForm<VisitorFormValues>({
+    resolver: zodResolver(visitorFormSchema),
+    defaultValues: {
+      name: "",
+      visiting: "",
+    },
+  });
+
+  function onSubmit(data: VisitorFormValues) {
+    console.log(data);
+    toast({
+      title: "Visitor Registered",
+      description: `${data.name} has been registered.`,
+    });
+    form.reset();
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold tracking-tight font-headline">Add Visitor</h1>
         <p className="text-muted-foreground">Register a new visitor.</p>
       </div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Visitor Details</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground">Visitor form coming soon...</p>
-        </CardContent>
-      </Card>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <Card>
+            <CardHeader>
+              <CardTitle>Visitor Details</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Visitor Name</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., Frank Castle" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="visiting"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Purpose of Visit / Person Visiting</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., Meeting with Alice Johnson" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+            <CardFooter className="flex justify-end gap-2">
+                <Button type="button" variant="outline" onClick={() => form.reset()}>Cancel</Button>
+                <Button type="submit">Register Visitor</Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </Form>
     </div>
   );
 }
